@@ -1,10 +1,5 @@
 import copy
 
-
-# ==============================
-# 1. DeliveryAddress Class
-# ==============================
-
 class DeliveryAddress:
 
     def __init__(self, city, street, buildingNumber):
@@ -14,11 +9,6 @@ class DeliveryAddress:
 
     def GetFullAddress(self):
         return f"{self.buildingNumber} {self.street}, {self.city}"
-
-
-# ==============================
-# 2. Shipment Class
-# ==============================
 
 class Shipment:
 
@@ -33,12 +23,10 @@ class Shipment:
         self._deliveryFee = deliveryFee
         self.destination = destination
 
-    # TrackingCode: Read Only
     @property
     def trackingCode(self):
         return self._trackingCode
 
-    # Description: Read / Write with validation
     @property
     def description(self):
         return self._description
@@ -49,8 +37,7 @@ class Shipment:
             self._description = value
         else:
             print("Invalid Description!")
-
-    # Weight: Read / Write with validation
+            
     @property
     def weight(self):
         return self._weight
@@ -62,24 +49,20 @@ class Shipment:
         else:
             print("Invalid Weight!")
 
-    # DeliveryFee: Public Getter
     @property
     def deliveryFee(self):
         return self._deliveryFee
 
-    # EstimatedCost: Calculated Property
     @property
     def estimatedCost(self):
         return self._deliveryFee + (self._weight * 5)
 
-    # Update Delivery Fee
     def UpdateDeliveryFee(self, newFee):
         if newFee > 0:
             self._deliveryFee = newFee
         else:
             print("Invalid Delivery Fee!")
 
-    # Print Shipment Information
     def PrintShipment(self):
 
         print("---Shipment Information---")
@@ -90,17 +73,11 @@ class Shipment:
         print("Destination:", self.destination.GetFullAddress())
         print("Estimated Cost:", self.estimatedCost, "EGP")
 
-
-# ==============================
-# 3. DeliveryCenter Class
-# ==============================
-
 class DeliveryCenter:
 
     def __init__(self):
         self.__shipments = [None] * 10
 
-    # Indexer Getter
     def __getitem__(self, index):
 
         if 0 <= index < 10:
@@ -108,13 +85,11 @@ class DeliveryCenter:
 
         return None
 
-    # Indexer Setter
     def __setitem__(self, index, shipment):
 
         if 0 <= index < 10:
             self.__shipments[index] = shipment
 
-    # Add Shipment
     def AddShipment(self, shipment):
 
         for i in range(10):
@@ -125,16 +100,10 @@ class DeliveryCenter:
 
         return False
 
-
-# ==============================
-# 4. Main Program
-# ==============================
-
 def main():
 
     center = DeliveryCenter()
 
-    # Read Three Shipments
     for i in range(3):
 
         print(f"\nEnter Shipment {i + 1} Data")
@@ -165,7 +134,6 @@ def main():
         else:
             print("Delivery Center is full!")
 
-    # Print All Shipments Using Indexer
     print("\n--- All Shipments ---")
 
     for i in range(3):
@@ -175,7 +143,6 @@ def main():
         if shipment is not None:
             shipment.PrintShipment()
 
-    # Search By Tracking Code
     searchCode = input(
         "\nEnter a tracking code to search: "
     )
@@ -202,8 +169,7 @@ def main():
 
     if not found:
         print("Shipment not found.")
-
-    # Demonstrate DeliveryAddress Copy Behavior
+        
     print("\n--- Address Copy Demonstration ---")
 
     originalAddress = DeliveryAddress(
